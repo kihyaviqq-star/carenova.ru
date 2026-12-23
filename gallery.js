@@ -36,7 +36,7 @@
     if (model) node.href = '#' + model;
     else node.type = 'button';
     node.setAttribute('aria-label', model ? 'К модели ' + label : 'Открыть фото «' + label + '»');
-    node.dataset.caption = model ? model.toUpperCase() + '-PRO ↗' : '';
+    node.dataset.caption = model ? model.toUpperCase() + '-PRO' : '';
     const img = new Image();
     img.loading = 'lazy';
     img.fetchPriority = 'low';

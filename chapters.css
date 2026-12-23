@@ -31,7 +31,7 @@
   justify-content:space-between;
   align-items:center;
   text-align:center;
-  padding:5.5svh 0 3.2svh;
+  padding:5.5svh 0 10svh;
 }
 .chapter-type>span {font-size:clamp(14px,1.42vw,30px);letter-spacing:.28em}
 .chapter-type h2 {font:400 min(12.4vw,20svh)/1 var(--type);letter-spacing:-.05em}
@@ -41,8 +41,6 @@
 .chapter-next img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;transition:scale .9s var(--curve)}
 .chapter-next:hover img{scale:1.09}
 #technology .chapter-next img{object-position:center}
-.chapter-down{font:300 clamp(30px,min(3.2vw,6svh),70px)/1 var(--type);min-width:52px;transition:translate .3s}
-.chapter-down:hover{translate:0 6px}
 .chapter.present .chapter-type>*{animation:rise .95s var(--curve) backwards}
 .chapter.present .chapter-type h2{animation-delay:.08s}
 .chapter.present .chapter-next{animation-delay:.15s}
@@ -53,14 +51,14 @@
   .chapter,#touch {flex-direction:column}
   .chapter-image {height:49%;width:100%}
   .chapter-image img {object-position:50% 42%}
-  .chapter-type {width:100%;height:51%;padding:3svh 0 1.8svh}
+  .chapter-type {width:100%;height:51%;padding:3svh 0 4.5svh}
   .chapter-type h2 {font-size:min(19vw,12svh)}
   #touch h2 {font-size:min(10.3vw,9svh)}
   #technology h2 {font-size:min(13vw,10svh)}
   .chapter-next {width:min(42%,30svh);height:14svh}
 }
 @media (max-height:530px) and (orientation:landscape) {
-  .chapter-type {padding:3svh 0 1svh}
+  .chapter-type {padding:3svh 0 4svh}
   .chapter {min-height:270px}
 }
 @media (prefers-reduced-motion:reduce) {

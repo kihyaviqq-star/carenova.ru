@@ -27,4 +27,4 @@ python -m http.server 8713 --bind 127.0.0.1
 
 ## Лицензии зависимостей
 
-В проект включены [Three.js](js/THREE-LICENSE.txt) и шрифты [Onest](assets/fonts/Onest-OFL.txt) и [Manrope](assets/fonts/Manrope-OFL.txt).
+В проект включены [Three.js](js/THREE-LICENSE.txt), шрифты [Onest](assets/fonts/Onest-OFL.txt) и [Manrope](assets/fonts/Manrope-OFL.txt), а также [иконка мыши Tabler](https://tabler.io/icons/icon/mouse) ([лицензия](assets/Tabler-LICENSE.txt)).

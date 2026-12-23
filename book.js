@@ -4,6 +4,7 @@
   const page = stage.querySelector('.spread-page');
   const target = stage.querySelector('.book-target');
   const next = stage.querySelector('.turn-page');
+  const nextLabel = next.querySelector('.turn-label');
   const poster = stage.querySelector('.book-poster');
   const preview = poster?.querySelector('img');
   const canvas = stage.querySelector('canvas');
@@ -275,7 +276,7 @@
     lastState = mode;
     stage.classList.toggle('cover-mode', mode === 'intro');
     target.setAttribute('aria-label', mode === 'spread' ? 'Закрыть журнал' : 'Открыть журнал');
-    next.innerHTML = mode === 'spread' ? 'Листать дальше <span>↓</span>' : 'Открыть журнал <span>↓</span>';
+    nextLabel.textContent = mode === 'spread' ? 'Листать дальше' : 'Открыть журнал';
     stage.dataset.state = mode;
   }
 

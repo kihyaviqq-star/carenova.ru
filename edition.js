@@ -26,8 +26,27 @@
       <div class="book-bottom">
         <div class="intro-caption">Приборы для ухода<br>за кожей лица</div>
         <button class="read-more" data-panel="about">О бренде</button>
-        <button class="turn-page">Открыть журнал <span>↓</span></button>
-        <a class="explore" href="#collection">Смотреть коллекцию ↘</a>
+        <button class="turn-page">
+          <span class="turn-label">Открыть журнал</span>
+          <svg class="scroll-mouse" width="24" height="24" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 7a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-4a4 4 0 0 1 -4 -4l0 -10"/>
+            <path class="scroll-wheel" d="M12 7l0 4"/>
+          </svg>
+        </button>
+        <a class="explore" href="#collection">
+          <span>Смотреть коллекцию</span>
+          <svg class="collection-eyes" width="48" height="24" viewBox="0 0 48 24" fill="none" aria-hidden="true">
+            <g class="eyelids">
+              <path d="M1.5 12Q12 -1 22.5 12Q12 25 1.5 12Z M25.5 12Q36 -1 46.5 12Q36 25 25.5 12Z"
+                    stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+              <g class="pupils" fill="currentColor">
+                <circle cx="12" cy="12" r="3.6"/>
+                <circle cx="36" cy="12" r="3.6"/>
+              </g>
+            </g>
+          </svg>
+        </a>
       </div>
     </div>`);
   if (poster) book.querySelector('.book-stage').prepend(poster);
@@ -43,15 +62,14 @@
         <span>0${i+1} / 03</span>
         <h2>${name}</h2>
         <a class="chapter-next" href="#${to}" aria-label="Далее. ${label}"><img src="media/${detail}.webp" alt="" loading="lazy"></a>
-        <a class="chapter-down" href="#${to}" aria-label="Далее. ${label}">↓</a>
       </div>
     </section>`).join('');
   const footer = document.querySelector('.end');
   footer.innerHTML = `
     <div class="foot-nav">
       <nav aria-label="Разделы">${nav}</nav>
-      <nav aria-label="Магазины">${stores.replace(/<\/a>/g,' ↗</a>')}</nav>
-      <a class="top" href="#home">Наверх <span>↑</span></a>
+      <nav aria-label="Магазины">${stores}</nav>
+      <a class="top" href="#home">Наверх</a>
     </div>
     <a class="end-type" href="#home" aria-label="CARENOVA, в начало">
       <img src="assets/care.svg" alt=""><img src="assets/nova.svg" alt="">

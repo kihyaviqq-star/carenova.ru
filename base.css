@@ -77,9 +77,7 @@ img{display:block;max-width:100%}
 .live-header nav{display:flex;gap:3.5vw;position:absolute;left:50%;transform:translateX(-50%)}
 .live-header nav a,.live-header [data-shops],.end nav a{background:linear-gradient(currentColor,currentColor) no-repeat center calc(50% + .81em)/0 1px;transition:background-size .35s var(--curve)}
 .live-header nav a:hover,.live-header [data-shops]:hover,.end nav a:hover{background-size:100% 1px}
-.live-header [data-shops]{white-space:nowrap;gap:.45em}
-.live-header [data-shops]::after{content:'↗';font-family:Arial;transition:transform .32s}
-.live-header [data-shops]:hover::after{transform:translate(12%,-12%)}
+.live-header [data-shops]{white-space:nowrap}
 .live-header .nav-trigger{display:none}
 html:has(dialog[open]){overflow:hidden}
 #drawer{width:min(580px,98vw);margin:auto 0 auto auto;border:none;color:var(--ink);background:var(--cream);padding:clamp(20px,3vw,54px);max-width:100%;max-height:98svh}
@@ -91,15 +89,19 @@ html:has(dialog[open]){overflow:hidden}
 #drawer h2{margin:1em 0 .45em;font:400 clamp(34px,5vw,68px)/1 var(--type);letter-spacing:-.055em}
 .links>*{width:100%;border-top:1px solid #203e274d;font-size:clamp(18px,1.8vw,26px);padding:.9em 0;text-align:left;transition:padding .25s}
 .links>*:hover{padding-left:8px}
-.links>*::after{content:"↘";font-family:Arial}
-.links a[target]::after{content:"↗"}
 #drawer article>p{font-size:clamp(17px,1.5vw,24px);margin-bottom:1.75em}
 .end{display:flex;flex-direction:column;justify-content:space-between;color:var(--milk);background:#112e24;overflow:hidden;position:relative;padding-block:4.7svh 3svh}
 .end .foot-nav{display:flex;align-items:start;justify-content:space-between;gap:2rem;margin:0 var(--pad);border-bottom:1px solid #e6f4cf66;padding-bottom:3svh}
 .end nav{display:flex;flex-direction:column;align-items:start;font-size:clamp(17px,2.1vw,52px);line-height:1.35}
-.end .top{font:400 clamp(35px,4.9vw,140px)/1 var(--type);letter-spacing:-.055em}
-.end .top span{display:inline-block;font:300 .74em var(--type);transition:transform .32s}
-.end .top:hover span{transform:translateY(-.1em)}
+.end .top {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  font:400 clamp(27px,3.6vw,104px)/1 var(--type);
+  letter-spacing:-.05em;
+  transition:opacity .25s;
+}
+.end .top:hover{opacity:.72}
 
 .end-type{display:flex;margin:clamp(34px,5vw,120px) var(--pad) clamp(24px,3vw,80px);align-items:center;justify-content:space-between}
 /* Match cap heights of CARE (210/701) and NOVA (240/900). */
@@ -116,7 +118,7 @@ html:has(dialog[open]){overflow:hidden}
   .live-header [data-shops]{margin-left:auto}
   .end .foot-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .end nav{font-size:clamp(14px,4vw,20px)}
-  .end .top{grid-column:span 2;justify-self:end;margin-right:15px}
+  .end .top{grid-column:span 2;justify-self:end}
 
   .end-base{font-size:12px}
 

@@ -51,12 +51,6 @@
   transition: opacity .27s;
 }
 .cn-product a:hover, .cn-product button:hover { opacity: .72 }
-.cn-product .cn-link::after {
-  content: "↗";
-  font: 1.05em Arial, sans-serif;
-  transition: transform .3s;
-}
-.cn-product .cn-link:hover::after { transform: translate(2px,-2px) }
 .cn-product .cn-name {
   position: absolute;
   margin: 0;
