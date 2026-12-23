@@ -167,19 +167,8 @@
 
     c.save();
     c.globalAlpha = ease(intro * 1.65);
-    const edge = Math.min(20, .017 * w) * drift;
-    c.beginPath();
-    c.moveTo(0, 0);
-    c.lineTo(careX + careW + 2, 0);
-    c.lineTo(careX + careW + 2, careY + careH - edge * 1.42);
-    c.lineTo(careX + careW - edge, careY + careH + 1);
-    c.lineTo(0, careY + careH + 1);
-    c.closePath();
-    c.clip();
     if (images.care) c.drawImage(images.care, careX - (1 - intro) * w * .04, careY, careW, careH);
-    c.restore();
 
-    c.save();
     c.globalAlpha = ease((intro - .1) * 1.3);
     if (images.nova) c.drawImage(images.nova, novaX, novaY + (1 - intro) * .07 * h, novaW, novaH);
     c.restore();
