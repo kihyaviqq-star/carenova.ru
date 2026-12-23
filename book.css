@@ -1,0 +1,206 @@
+.book {
+  --travel:250svh;
+  --spread:218svh;
+  position:relative;
+  height:calc(100svh + var(--travel));
+  background:var(--paper);
+}
+
+.book #about {
+  position:absolute;
+  inset:var(--spread) 0 auto;
+  height:1px;
+  pointer-events:none;
+}
+
+.book-stage {
+  position:sticky;
+  top:0;
+  width:100%;
+  height:100svh;
+  overflow:hidden;
+  isolation:isolate;
+  color:var(--ink);
+  background:radial-gradient(ellipse at 70% 22%,#fffff9 12%,transparent 68%),
+             linear-gradient(128deg,#e1ead9,var(--paper) 60%,#e0e9d8);
+}
+
+.book-stage::before {
+  content:"";
+  position:absolute;
+  inset:-10%;
+  background:linear-gradient(32deg,transparent 6%,#6e966d18 17%,transparent 24% 72%,#95b89f1c 81%,transparent 87%);
+  filter:blur(16px);
+  pointer-events:none;
+}
+
+.book-stage.cover-mode {color:var(--milk)}
+.book-stage.reframing .book-bottom {visibility:hidden}
+
+/* Keep the embedded portrait under the canvas until the first frame is painted. */
+.book-poster {
+  position:absolute;
+  inset:0;
+  display:block;
+  height:100svh;
+  overflow:hidden;
+  pointer-events:none;
+  background:#385e4c;
+}
+
+.book-poster img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:69% 16%;
+  transform:scale(1.056);
+  transform-origin:69% 16%;
+}
+
+.book-poster::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent 65%,rgb(9 18 14 / 40%));
+}
+
+@media (max-aspect-ratio:6/5) {
+  .book-poster img {object-position:72% 27%;transform-origin:72% 27%}
+}
+
+@media (max-width:649px) and (max-aspect-ratio:3/4) {
+  .book-poster img {object-position:78% 30%;transform-origin:78% 30%}
+}
+
+.book-stage canvas {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+.book-stage .book-target {
+  display:block;
+  position:absolute;
+  z-index:2;
+  left:50%;
+  top:50%;
+  translate:-50% -50%;
+  width:var(--hit,40vw);
+  height:var(--tall,66svh);
+  cursor:pointer;
+}
+
+.book-stage .book-target:focus-visible {
+  outline-offset:8px;
+  outline-style:dotted;
+}
+
+/* Right-hand page of the open spread. */
+.spread-page {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform-origin:0 50%;
+  container-type:size;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+  visibility:hidden;
+  color:var(--ink);
+  background:linear-gradient(90deg,#83937d77,#e3e5d838 7%,transparent 24%),#fafbf3;
+  box-shadow:inset -2px 0 white,1px 2px #a0aa99,2px 4px #f4f4e9,3px 6px #9ca790,4px 8px #f9faef,
+             9px 13px 15px #1a321f29,26px 26px 43px #223a2730;
+}
+
+.spread-page > span {
+  font-family:Manrope,Arial,sans-serif;
+  font-size:3.4cqw;
+  font-weight:650;
+  letter-spacing:.55em;
+  margin-top:6cqw;
+}
+
+.spread-page h2 {
+  font:400 11.2cqw/1 var(--type);
+  align-self:flex-start;
+  margin-left:8cqw;
+  letter-spacing:-.055em;
+}
+
+.spread-page h2 i {font-size:1.04em;font-style:normal;line-height:.8}
+.spread-page img {width:85%;height:39%;object-fit:cover}
+.spread-page small {font-size:3cqw;align-self:flex-end;margin:-3cqw 6cqw 2cqw}
+
+/* Cover and spread controls. */
+.book-bottom {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:absolute;
+  left:var(--pad);
+  right:var(--pad);
+  bottom:4.7svh;
+  font-size:clamp(16px,1.56vw,34px);
+  line-height:1.12;
+  z-index:4;
+  pointer-events:none;
+}
+
+.book-bottom > * {pointer-events:all}
+.intro-caption {font-size:1.02em}
+.turn-page, .explore {display:inline-flex;align-items:center;gap:.45em;min-height:44px}
+.explore {background:linear-gradient(currentColor,currentColor) no-repeat center calc(50% + .8em)/100% 1px}
+.turn-page span {font-size:1.6em;font-weight:350;transition:transform .35s}
+.turn-page:hover span {transform:translateY(4px)}
+.read-more {font:400 clamp(25px,3.05vw,75px)/1.1 var(--type);letter-spacing:-.055em}
+
+.book-stage:not(.cover-mode) :is(.intro-caption,.explore),
+.book-stage.cover-mode .read-more {display:none}
+
+.book-stage.cover-mode .turn-page {
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:.77em;
+  bottom:-.24em;
+  flex-direction:column;
+  gap:.2em;
+}
+
+.book-stage.cover-mode .turn-page span {animation:breathe 2.6s ease infinite}
+@keyframes breathe {50% {translate:0 5px}}
+
+.book-note {
+  display:none;
+  position:absolute;
+  text-align:center;
+  left:8%;
+  width:84%;
+  font-size:clamp(15px,4vw,25px);
+  text-wrap:balance;
+  color:var(--ink);
+}
+
+@media (max-aspect-ratio:4/5) {
+  .book-note {display:block}
+  .book-bottom {bottom:max(3svh,24px)}
+  .book-bottom .intro-caption, .book-bottom .explore {font-size:clamp(12px,3.55vw,21px)}
+  .book-stage .turn-page {font-size:clamp(14px,4vw,21px)}
+  .spread-page small {font-size:max(8px,3cqw)}
+}
+
+@media (max-aspect-ratio:4/5) and (max-width:649px) {
+  .book-stage.cover-mode .turn-page {bottom:calc(100% + 1.8svh);font-size:14px;min-height:40px}
+}
+
+@media (max-height:520px) {
+  .book-bottom {bottom:1.7svh;font-size:14px}
+  .book-stage.cover-mode .turn-page {flex-direction:row}
+}
+
+@media (max-width:365px) {
+  .turn-page {font-size:13px}
+}

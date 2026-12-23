@@ -1,0 +1,68 @@
+.chapters {
+  --inset: 3svh;
+  position: relative;
+  margin: clamp(42px,6.6vw,150px) 5.65vw;
+}
+.chapter {
+  position: sticky;
+  top: var(--mast);
+  scroll-margin-top: var(--mast);
+  height: calc(100svh - var(--mast) - var(--inset));
+  display: flex;
+  isolation: isolate;
+  overflow: hidden;
+  background: #c9e69e;
+}
+#touch {flex-direction:row-reverse;background:#f5f4ed}
+#technology {background:#d9e5c7}
+.chapter-image,.chapter-type {width:50%;height:100%;overflow:hidden}
+.chapter-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.16;
+  translate: 0 var(--shift,0%);
+  transition: scale 1.5s var(--curve);
+}
+.present .chapter-image img {scale:1.1}
+.chapter-type {
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+  text-align:center;
+  padding:5.5svh 0 3.2svh;
+}
+.chapter-type>span {font-size:clamp(14px,1.42vw,30px);letter-spacing:.28em}
+.chapter-type h2 {font:400 min(12.4vw,20svh)/1 var(--type);letter-spacing:-.05em}
+#touch h2 {font-size:min(5.1vw,12svh)}
+#technology h2 {font-size:min(6.45vw,14svh)}
+.chapter-next {width:min(39%,44svh);height:min(23svh,12vw);overflow:hidden}
+.chapter-next img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;transition:scale .9s var(--curve)}
+.chapter-next:hover img{scale:1.09}
+#technology .chapter-next img{object-position:center}
+.chapter-down{font:300 clamp(30px,min(3.2vw,6svh),70px)/1 var(--type);min-width:52px;transition:translate .3s}
+.chapter-down:hover{translate:0 6px}
+.chapter.present .chapter-type>*{animation:rise .95s var(--curve) backwards}
+.chapter.present .chapter-type h2{animation-delay:.08s}
+.chapter.present .chapter-next{animation-delay:.15s}
+@keyframes rise{from{transform:translateY(38px);opacity:0}}
+
+@media (max-aspect-ratio:4/5) {
+  .chapters {--inset:2svh;margin-inline:4vw}
+  .chapter,#touch {flex-direction:column}
+  .chapter-image {height:49%;width:100%}
+  .chapter-image img {object-position:50% 42%}
+  .chapter-type {width:100%;height:51%;padding:3svh 0 1.8svh}
+  .chapter-type h2 {font-size:min(19vw,12svh)}
+  #touch h2 {font-size:min(10.3vw,9svh)}
+  #technology h2 {font-size:min(13vw,10svh)}
+  .chapter-next {width:min(42%,30svh);height:14svh}
+}
+@media (max-height:530px) and (orientation:landscape) {
+  .chapter-type {padding:3svh 0 1svh}
+  .chapter {min-height:270px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .chapter {position:relative}
+}

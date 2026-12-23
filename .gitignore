@@ -1,0 +1,16 @@
+# Локальные настройки
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+.env.*
+*.log
+
+# Промежуточные файлы и локальные сборки
+node_modules/
+previews/
+tmp/
+output/
+*.zip
